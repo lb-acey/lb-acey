@@ -6,7 +6,7 @@
 
 Texte, Projekte und Skills stehen oben und lassen sich frei ändern.
 """
-import base64, datetime as dt, json, os, sys, urllib.request
+import datetime as dt, json, os, sys, urllib.request
 from html import escape
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -223,6 +223,28 @@ def hero(d, today):
 
 # ---------------------------------------------------------------- Karten
 
+def portrait(x, y, px=4):
+    """Pixel-Version des Profilbilds (36x36): von hinten, mit Cap und Rucksack."""
+    def q(cx, cy, w, h, fill):
+        return R(x + cx * px, y + cy * px, w * px, h * px, fill)
+    b = [q(0, 0, 36, 7, "#2a1854"), q(0, 7, 36, 6, "#46277f"), q(0, 13, 36, 6, "#6d3fc0"), q(0, 19, 36, 5, "#a374e8")]
+    b += [q(28, 3, 3, 5, "#f1eaff"), q(27, 4, 5, 3, "#f1eaff")]                     # Mond
+    b += [q(cx, cy, 1, 1, P3) for cx, cy in [(4, 3), (11, 6), (22, 2), (33, 11), (18, 9)]]
+    b += [q(0, 12, 9, 12, "#1d1233"), q(1, 11, 7, 1, "#8b4a86"), q(2, 14, 2, 2, "#ffd86b"), q(5, 17, 2, 2, "#ffd86b")]  # Gebäude
+    for cx, cy, w in [(24, 17, 4), (27, 14, 6), (32, 16, 4), (6, 21, 6), (0, 20, 7), (23, 20, 13)]:  # Büsche
+        b.append(q(cx, cy, w, 24 - cy, "#171029"))
+    b += [q(0, 24, 36, 12, "#231838"), q(9, 28, 18, 8, "#56418a"), q(12, 24, 12, 4, "#47346f")]  # Weg
+    b += [q(cx, cy, 2, 1, "#5b3f8f") for cx, cy in [(2, 27), (6, 31), (30, 26), (27, 32), (3, 34), (32, 30)]]
+    # Person
+    b += [q(13, 31, 4, 5, "#1b1628"), q(19, 31, 4, 5, "#1b1628")]                    # Beine
+    b += [q(11, 18, 14, 14, "#0c0913"), q(10, 20, 16, 9, "#0c0913")]                 # Jacke
+    b += [q(9, 21, 2, 9, "#0c0913"), q(25, 21, 2, 9, "#0c0913"), q(9, 30, 2, 2, "#e0a98c"), q(25, 30, 2, 2, "#e0a98c")]
+    b += [q(13, 20, 10, 11, "#3b2a5c"), q(14, 19, 8, 1, "#3b2a5c"), q(14, 25, 8, 5, "#4a3570"),  # Rucksack
+          q(14, 25, 8, 1, P5), q(13, 18, 2, 3, "#6d4a9e"), q(21, 18, 2, 3, "#6d4a9e"), q(17, 26, 2, 2, P3)]
+    b += [q(16, 16, 4, 3, "#e0a98c"), q(14, 12, 8, 5, "#3a2418"), q(13, 13, 1, 2, "#e0a98c"), q(22, 13, 1, 2, "#e0a98c")]  # Kopf
+    b += [q(14, 9, 8, 4, "#b9b0d6"), q(15, 8, 6, 1, "#b9b0d6"), q(13, 11, 10, 2, "#9c94b0"), q(17, 12, 2, 1, "#3a2418")]   # Cap
+    return f'<clipPath id="av">{R(x, y, 36 * px, 36 * px, "#000", 16)}</clipPath><g clip-path="url(#av)" shape-rendering="crispEdges">{"".join(b)}</g>'
+
 def about(d):
     b = [card(0, 0, 840, 312), heading("01", "Über mich")]
     b += [R(24, 66, 196, 30, P8, 15, f'fill-opacity=".35" stroke="{P4}" stroke-opacity=".35"'), R(38, 77, 8, 8, "#4ade80", 4, 'class="p"'),
@@ -236,10 +258,7 @@ def about(d):
           T(24, 284, "NRW, Germany  ·  @Angel-Scripts  ·  lb-acey.xyz", 12, MUTE, 400, MONO)]
     x, y, s = 664, 100, 144
     b.append(R(x - 4, y - 4, s + 8, s + 8, P8, 20))
-    if d.get("avatar"):
-        b.append(f'<clipPath id="av">{R(x, y, s, s, "#000", 16)}</clipPath><image x="{x}" y="{y}" width="{s}" height="{s}" clip-path="url(#av)" href="{d["avatar"]}"/>')
-    else:
-        b.append(R(x, y, s, s, ELEV, 16) + pix(x + (s - pw("LB.", 7)) // 2, y + 47, "LB.", 7, P4))
+    b.append(portrait(x, y))
     svg("about", 840, 312, "".join(b), ".p{animation:p 2s ease-in-out infinite}@keyframes p{50%{opacity:.3}}", "Über mich")
 
 def streaks(days, today):
@@ -352,13 +371,13 @@ def button(name, label, primary=False):
 
 # ---------------------------------------------------------------- Live-Daten
 
-def fetch(url, data=None, token=None, raw=False):
+def fetch(url, data=None, token=None):
     headers = {"User-Agent": USER}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, json.dumps(data).encode() if data else None, headers)
     with urllib.request.urlopen(req, timeout=30) as r:
-        return (r.read(), r.headers.get_content_type()) if raw else json.load(r)
+        return json.load(r)
 
 def get_days(token):
     query = "query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}"
@@ -370,17 +389,13 @@ def get_weather():
     c = fetch(f"https://api.open-meteo.com/v1/forecast?latitude={LAT}&longitude={LON}&current=temperature_2m,weather_code,is_day")["current"]
     return {"temp": c["temperature_2m"], "code": c["weather_code"], "day": c["is_day"]}
 
-def get_avatar():
-    body, kind = fetch(f"https://github.com/{USER}.png?size=288", raw=True)
-    return f"data:{kind};base64,{base64.b64encode(body).decode()}"
-
 def main():
     OUT.mkdir(exist_ok=True)
     path = OUT / "data.json"
     d = json.loads(path.read_text(encoding="utf-8"))
     if "--offline" not in sys.argv:
         token = os.environ.get("GITHUB_TOKEN")
-        for key, fn in [("days", lambda: get_days(token)), ("weather", get_weather), ("avatar", get_avatar)]:
+        for key, fn in [("days", lambda: get_days(token)), ("weather", get_weather)]:
             try:
                 value = fn()
                 if value:
