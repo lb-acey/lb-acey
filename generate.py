@@ -20,14 +20,21 @@ PROJECTS = [  # datei, jahr, status, titel, zeile 1, zeile 2, tags, icon
     ("p-angel", "2026", "Live", "Angel-Scripts", "Hochwertige FiveM Scripts", "für deinen Roleplay-Server.", ["Lua", "Node.js"], "wing"),
     ("p-riot", "2027", "In Entwicklung", "RiotNetwork", "Mein eigener Minecraft-Server.", "Erster Spielmodus: School.", ["Java", "Paper", "Velocity"], "cube"),
     ("p-fosstekk", "2023", "Aktiv", "Fosstekk", "Feinster Hardtekk von mir :D", "", ["FL Studio", "Electribe 2S"], "wave"),
-    ("p-blechbits", "2026", "Open Source", "blechbits", "Bitmap-Converter für", "Blechtribe-Plugins.", ["JavaScript", "AGPL-3.0"], "chip"),
-    ("p-atlas", "GitHub", "Open Source", "Atlas", "Backend-Tool mit API zur Verwaltung", "von Minecraft-Servern.", ["API", "Apache-2.0"], "server"),
 ]
 SKILLS = {
     "Frontend": ["HTML", "CSS", "JavaScript", "TypeScript", "React"],
     "Backend & Server": ["Linux", "nginx", "Docker", "Node.js", "Python", "MySQL", "PHP"],
     "Tools": ["Git", "VS Code", "CI/CD", "Cloudflare", "Bash", "JetBrains"],
 }
+
+TERMINAL = [  # läuft auf dem linken Monitor
+    "$ whoami", "Lucas aka Acey",
+    "$ cat fokus.txt", "Web · Self-Hosting · Infra",
+    "$ systemctl is-active nginx", "active",
+    "$ cat stack.txt", "Linux · nginx · Docker",
+    "$ play fosstekk", "♪ Hardtekk ♪",
+    "$ energy --count", "∞",
+]
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "assets"
@@ -156,13 +163,11 @@ def hero(d, today):
         x = 650 + i * 22
         b += [R(x, 182, 16, 32, P8 if i % 2 else P6), R(x + 2, 179, 12, 3, "#b9b0d6"), R(x + 4, 192, 8, 4, TEXT), R(x + 6, 198, 4, 6, P3)]
     b.append(pix(782, 186, "+", 3, P3))
-    # Monitor links: Commits
+    # Monitor links: Terminal
     b += [R(236, 98, 238, 150, "#05040a"), R(240, 102, 230, 142, "#0d0918"), R(344, 248, 22, 16, "#2a1f40"), R(320, 262, 70, 6, "#2a1f40")]
     b.append(f'<clipPath id="scr">{R(244, 108, 222, 130, "#000")}</clipPath><g clip-path="url(#scr)"><g class="scroll">')
-    commits = (d.get("commits") or ["git commit -m 'Stuff'"])[:8]
-    for i, c in enumerate(commits * 2):
-        line = c if len(c) <= 32 else c[:31] + "…"
-        b.append(T(248, 122 + i * 18, "$ " + line, 10.5, "#4ade80" if i % 3 == 0 else P3, 400, MONO))
+    for i, line in enumerate(TERMINAL * 2):
+        b.append(T(248, 122 + i * 18, line, 10.5, "#4ade80" if line.startswith("$") else P3, 400, MONO))
     b.append("</g></g>")
     # Monitor rechts: Countdown
     left = (RELEASE - today).days
@@ -207,14 +212,14 @@ def hero(d, today):
     b.append(R(118, 334, 36, 4, P6, extra='class="rgb"'))
     b.append(T(826, 410, "lb-acey.xyz", 11, MUTE, 400, MONO, 'text-anchor="end"'))
     b.append("</g>")
-    css = (".scroll{animation:up 16s linear infinite}@keyframes up{to{transform:translateY(-%dpx)}}" % (len(commits) * 18) +
+    css = (".scroll{animation:up 16s linear infinite}@keyframes up{to{transform:translateY(-%dpx)}}" % (len(TERMINAL) * 18) +
            ".tw{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.2}}"
            ".rgb{animation:rgb 2.6s ease-in-out infinite}@keyframes rgb{50%{opacity:.3}}"
            ".beat{animation:beat .96s steps(1) infinite}@keyframes beat{50%{opacity:.25}}"
            ".cl{animation:cl 18s ease-in-out infinite alternate}@keyframes cl{to{transform:translateX(34px)}}"
            ".fall{animation:fall 1s linear infinite}@keyframes fall{to{transform:translateY(130px)}}"
            ".spin{transform-origin:136px 302px;animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}")
-    svg("hero", W, H, "".join(b), css, "Pixel-Zimmer von Acey mit Wetter, letzten Commits und RiotNetwork-Countdown")
+    svg("hero", W, H, "".join(b), css, "Pixel-Zimmer von Acey mit Wetter, Terminal und RiotNetwork-Countdown")
 
 # ---------------------------------------------------------------- Karten
 
@@ -277,8 +282,6 @@ ICONS = {  # 9x9
     "wing": "#.......# ##.....## ###...### ####.#### .###.###. ..##.##.. ...###... ....#.... .........",
     "cube": "....#.... ..##.##.. ##.....## #.##.##.# #...#...# #...#...# ##..#..## ..#.#.#.. ....#....",
     "wave": "....#.... ....#.... ..#.#.... ..#.#.#.. #.#.#.#.# ..#.#.#.. ..#.#.... ....#.... ....#....",
-    "chip": "..#.#.#.. .#######. ##.....## .#.###.#. ##.###.## .#.###.#. ##.....## .#######. ..#.#.#..",
-    "server": "######### #.##....# ######### ......... ######### #.##....# ######### ......... .........",
 }
 
 def project(p):
@@ -363,20 +366,6 @@ def get_days(token):
     weeks = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
     return {x["date"]: x["contributionCount"] for w in weeks for x in w["contributionDays"] if x["contributionCount"]}
 
-def get_commits(token):
-    """Nur öffentliche, eigene Repos – private Commit-Texte landen nie im Bild."""
-    repos = fetch(f"https://api.github.com/users/{USER}/repos?per_page=100&sort=pushed", token=token)
-    found = []
-    for r in repos:
-        if r["private"] or r["fork"] or r["name"] == USER:
-            continue
-        try:
-            for c in fetch(f"https://api.github.com/repos/{USER}/{r['name']}/commits?per_page=8&author={USER}", token=token):
-                found.append((c["commit"]["author"]["date"], f"{r['name']}: {c['commit']['message'].splitlines()[0]}"))
-        except Exception as e:
-            print("Commits übersprungen:", r["name"], e)
-    return [m for _, m in sorted(found, reverse=True)[:8]]
-
 def get_weather():
     c = fetch(f"https://api.open-meteo.com/v1/forecast?latitude={LAT}&longitude={LON}&current=temperature_2m,weather_code,is_day")["current"]
     return {"temp": c["temperature_2m"], "code": c["weather_code"], "day": c["is_day"]}
@@ -391,7 +380,7 @@ def main():
     d = json.loads(path.read_text(encoding="utf-8"))
     if "--offline" not in sys.argv:
         token = os.environ.get("GITHUB_TOKEN")
-        for key, fn in [("days", lambda: get_days(token)), ("commits", lambda: get_commits(token)), ("weather", get_weather), ("avatar", get_avatar)]:
+        for key, fn in [("days", lambda: get_days(token)), ("weather", get_weather), ("avatar", get_avatar)]:
             try:
                 value = fn()
                 if value:
