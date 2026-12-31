@@ -1,7 +1,5 @@
 <p align="center"><a href="https://lb-acey.xyz"><img src="assets/hero.svg" width="100%" alt="Pixel-Zimmer von Acey"></a></p>
 
-<p align="center"><sub>Das Fenster zeigt das Wetter in NRW. Auf dem rechten Monitor laufen die Tage bis zum RiotNetwork-Release.</sub></p>
-
 <p align="center"><img src="assets/about.svg" width="100%" alt="Hi, ich bin Acey. Ich baue Websites."></p>
 
 <p align="center"><img src="assets/stats.svg" width="100%" alt="Zahlen"></p>
