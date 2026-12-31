@@ -1,31 +1,35 @@
-<h1 align="center">Welcome, I'm Lucas 👋</h1>
+<p align="center"><a href="https://lb-acey.xyz"><img src="assets/hero.svg" width="100%" alt="Pixel-Zimmer von Acey"></a></p>
 
-<div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=3000&pause=1000&color=36BCF7&center=true&vCenter=true&width=435&height=30&lines=Full%20Stack%20Developer%3BOpen%20Source%20Enthusiast%3BAlways%20Learning" alt="Typing SVG" />
-</div>
+<p align="center"><sub>Das Fenster zeigt das Wetter in NRW. Links laufen meine letzten öffentlichen Commits, rechts die Tage bis zum RiotNetwork-Release.</sub></p>
 
-<br/>
+<p align="center"><img src="assets/about.svg" width="100%" alt="Hi, ich bin Acey. Ich baue Websites."></p>
 
+<p align="center"><img src="assets/stats.svg" width="100%" alt="Zahlen"></p>
 
-<h2 align="center">About Me 🚀</h2>
+<p align="center"><a href="https://lb-acey.xyz/riotnetwork"><img src="assets/h-work.svg" width="100%" alt="Woran ich gerade arbeite: RiotNetwork"></a></p>
 
-<p align="center">I build software, design systems and explore the engineering behind modern infrastructure.
+<p align="center"><img src="assets/skills.svg" width="100%" alt="Skills"></p>
 
-My focus is on creating reliable, scalable and maintainable solutions — from backend services to developer tools and infrastructure.</p>
+<p align="center"><img src="assets/h-projects.svg" width="100%" alt="Projekte"></p>
 
-<h2 align="center">Tech Stack 💻</h2>
+<p align="center">
+  <a href="https://lb-acey.xyz"><img src="assets/p-portfolio.svg" width="49.4%" alt="lb-acey.xyz"></a>
+  <a href="https://www.angel-scripts.com/"><img src="assets/p-angel.svg" width="49.4%" alt="Angel-Scripts"></a>
+</p>
+<p align="center">
+  <a href="https://lb-acey.xyz/riotnetwork"><img src="assets/p-riot.svg" width="49.4%" alt="RiotNetwork"></a>
+  <a href="https://soundcloud.com/fosstekk"><img src="assets/p-fosstekk.svg" width="49.4%" alt="Fosstekk"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/lb-acey/blechbits"><img src="assets/p-blechbits.svg" width="49.4%" alt="blechbits"></a>
+  <a href="https://github.com/lb-acey/Atlas"><img src="assets/p-atlas.svg" width="49.4%" alt="Atlas"></a>
+</p>
 
-<div align="center">
-  <img src="https://skillicons.dev/icons?i=js,ts,nodejs,express,python,java,php,laravel,html,css,tailwind,materialui,mysql,docker,nginx,vscode,git&perline=10&theme=dark" />
-</div>
+<p align="center"><img src="assets/activity.svg" width="100%" alt="Aktivität"></p>
 
-<h2 align="center">GitHub Stats 📊</h2>
-
-<div align="center">
-  <img src="https://github-profile-maker.vercel.app/api/stats?username=lb-acey&theme=tokyonight&layout=standard&show_icons=true&hide_border=false&hide_title=false&hide_rank=false&border_radius=10" alt="GitHub Stats" width="49%" height="230" style="margin-right: 12px;" />
-  <img src="https://github-profile-maker.vercel.app/api/top-langs?username=lb-acey&theme=tokyonight&layout=compact&hide_border=false&hide_progress=false&langs_count=8&border_radius=10" alt="Top Languages" width="49%" height="230" style="" />
-</div>
-
-<div align="center">
-  <img src="https://github-profile-maker.vercel.app/api/streak?username=lb-acey&theme=tokyonight&hide_border=false&border_radius=10" alt="GitHub Streak" />
-</div>
+<p align="center">
+  <a href="https://lb-acey.xyz"><img src="assets/b-web.svg" width="23%" alt="Portfolio"></a>
+  <a href="https://discord.com/users/lb_acey"><img src="assets/b-discord.svg" width="23%" alt="Discord"></a>
+  <a href="https://www.linkedin.com/in/lucas-beisenkroll/"><img src="assets/b-linkedin.svg" width="23%" alt="LinkedIn"></a>
+  <a href="https://soundcloud.com/fosstekk"><img src="assets/b-soundcloud.svg" width="23%" alt="SoundCloud"></a>
+</p>
